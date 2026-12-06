@@ -14,6 +14,8 @@ def multiply(a, b):
 
 
 def divide(a, b):
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
     return a / b
 
 
@@ -22,7 +24,10 @@ def main():
     a = float(input("First number: "))
     op = input("Operation (+ - * /): ")
     b = float(input("Second number: "))
-    print("Result:", ops[op](a, b))
+    try:
+        print("Result:", ops[op](a, b))
+    except ValueError as e:
+        print("Error:", e)
 
 
 if __name__ == "__main__":
